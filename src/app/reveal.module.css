@@ -1,0 +1,125 @@
+.root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #080810;
+  color: #ffffff;
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* ── Waiting state ───────────────────────────── */
+.lockIcon {
+  font-size: 72px;
+  line-height: 1;
+}
+
+.waitHeading {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.waitSub {
+  font-size: 1.1rem;
+  opacity: 0.4;
+  margin: 0;
+}
+
+.pulseRing {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  animation: pulse 2.4s ease-in-out infinite;
+  margin-top: 1rem;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);   opacity: 0.5; }
+  50%       { transform: scale(1.5); opacity: 0.05; }
+}
+
+/* ── Curtains ────────────────────────────────── */
+.curtain {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 10;
+}
+
+.curtainLeft {
+  left: 0;
+  width: 34%;
+  background: #12122a;
+  transform-origin: left center;
+  animation: slideLeft 1.6s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+}
+
+.curtainCenter {
+  left: 33%;
+  width: 34%;
+  background: #0e0e22;
+  transform-origin: center top;
+  animation: dropCenter 1.2s cubic-bezier(0.77, 0, 0.18, 1) 0.1s forwards;
+}
+
+.curtainRight {
+  right: 0;
+  width: 34%;
+  background: #12122a;
+  transform-origin: right center;
+  animation: slideRight 1.6s cubic-bezier(0.77, 0, 0.18, 1) 0.05s forwards;
+}
+
+@keyframes slideLeft   { to { transform: scaleX(0); } }
+@keyframes dropCenter  { to { transform: scaleY(0); } }
+@keyframes slideRight  { to { transform: scaleX(0); } }
+
+/* ── Reveal content ──────────────────────────── */
+.revealContent {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  animation: riseUp 1s 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.brandName {
+  font-size: clamp(4rem, 14vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0;
+  line-height: 1;
+}
+
+.tagline {
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  opacity: 0.45;
+  margin: 0.75rem 0 0;
+  letter-spacing: 0.04em;
+}
+
+.countdown {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  opacity: 0.2;
+  margin-top: 2rem;
+  font-variant-numeric: tabular-nums;
+  min-height: 1.2em;
+}
+
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
